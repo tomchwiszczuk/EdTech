@@ -14,17 +14,36 @@ document.querySelector('#copy-quote').onclick=async()=>{try{await navigator.clip
 
 // Animate the separator geometry without moving the section or its contents.
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
-const waveShape='M0 31'+Array.from({length:6},(_,i)=>' C'+(i*360+120)+' -5 '+(i*360+240)+' 67 '+(i*360+360)+' 31').join('')+' V66 H0 Z';
+// Smooth continuous shape motion, evaluated every frame without easing holds.
+let waveFrame;
 function setWaveMotion(){
- document.querySelectorAll('.wave path').forEach((path,i)=>{
-  path.querySelectorAll('animate,animateTransform').forEach(a=>a.remove());
-  path.removeAttribute('transform');
-  path.setAttribute('d',waveShape);
-  if(motionPreference.matches)return;
-  const animation=document.createElementNS('http://www.w3.org/2000/svg','animateTransform');
-  Object.entries({attributeName:'transform',type:'translate',from:'0 0',to:'-720 0',dur:'24s',repeatCount:'indefinite',calcMode:'linear'}).forEach(([key,value])=>animation.setAttribute(key,value));
-  path.append(animation);animation.beginElement();
- });
+ cancelAnimationFrame(waveFrame);
+ const paths=[...document.querySelectorAll('.wave path')];
+ paths.forEach(path=>{path.querySelectorAll('animate,animateTransform').forEach(a=>a.remove());path.removeAttribute('transform')});
+ function draw(time){
+  const phase=time*(1-0.33)/8000*Math.PI*2;
+  paths.forEach((path,index)=>{
+   // Four stationary sine periods; only their height changes over time.
+   // Matching endpoint slopes keep every join smooth.
+   const width=1440, wavelength=360, step=22.5;
+   const localPhase=phase+index*Math.PI*(3-Math.sqrt(5));
+   const amplitude=14+6*Math.sin(localPhase);
+   const baseline=31+2*Math.cos(localPhase);
+   const frequency=2*Math.PI/wavelength;
+   const y=x=>baseline+amplitude*Math.sin(frequency*x);
+   const slope=x=>amplitude*frequency*Math.cos(frequency*x);
+   let d='M0 '+y(0).toFixed(3);
+   for(let x=0;x<width;x+=step){
+    const end=x+step;
+    d+=' C'+(x+step/3)+' '+(y(x)+slope(x)*step/3).toFixed(3)
+      +' '+(end-step/3)+' '+(y(end)-slope(end)*step/3).toFixed(3)
+      +' '+end+' '+y(end).toFixed(3);
+   }
+   path.setAttribute('d',d+' V66 H0 Z');
+  });
+  if(!motionPreference.matches)waveFrame=requestAnimationFrame(draw);
+ }
+ draw(motionPreference.matches?0:performance.now());
 }
 setWaveMotion();motionPreference.addEventListener('change',setWaveMotion);
 // Shared Products / Specific Needs megamenu behaviour.
