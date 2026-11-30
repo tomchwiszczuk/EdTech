@@ -289,3 +289,43 @@ a[aria-disabled="true"]{cursor:default}a[aria-disabled="true"]:hover{color:#118d
  .hero-photo::before{background-image:url(assets/hero-classroom-panorama-v2.jpg);background-size:cover;background-position:left center;filter:blur(16px);mask-image:linear-gradient(90deg,transparent 32%,#000 56%);-webkit-mask-image:linear-gradient(90deg,transparent 32%,#000 56%)}
  .hero-photo::after{background:linear-gradient(90deg,transparent 32%,rgba(243,249,246,.04) 39%,rgba(243,249,246,.36) 49%,rgba(243,249,246,.82) 59%,rgba(243,249,246,.82) 69%,rgba(243,249,246,.76) 100%)}
 }
+
+/* v47 — Three-drop cluster sits to the left of the hero copy (off the photo's faces). */
+.hero .hero-copy .hero-sprinkles{left:auto;right:calc(100% + 1rem);top:3.5rem;width:10.3125rem;height:11.25rem;transform:scale(1);transform-origin:right top}
+.hero .hero-copy .hero-sprinkles .d1{width:4.8125rem;left:auto;right:4.25rem;top:0;scale:-1 1;transform:rotate(180deg)}
+.hero .hero-copy .hero-sprinkles .d2{width:3.5625rem;left:auto;right:0;top:4.25rem;transform:rotate(24deg)}
+.hero .hero-copy .hero-sprinkles .d3{width:2.6875rem;left:auto;right:5.75rem;top:auto;bottom:2.25rem;transform:rotate(45deg)}
+@media(max-width:68.75rem){.hero .hero-copy .hero-sprinkles{transform:scale(.8);right:calc(100% + .25rem)}}
+@media(max-width:50rem){.hero .hero-copy .hero-sprinkles{transform:scale(.5);right:calc(100% - .5rem);top:3.25rem}}
+@media(max-width:47.5rem){.hero .hero-copy .hero-sprinkles{right:auto;left:-.25rem;top:-.5rem;transform:scale(.5);transform-origin:left top}}
+
+/* v47 — Cards that do not link yet keep their look but no longer act pressable. */
+.quick[aria-disabled="true"],.category[aria-disabled="true"],.stat-card[aria-disabled="true"],.product-visual[aria-disabled="true"],.needs-links a[aria-disabled="true"],.button[aria-disabled="true"]{cursor:default}
+.quick[aria-disabled="true"]:hover,.category[aria-disabled="true"]:hover,
+.js-motion .quick.visible[aria-disabled="true"]:hover,.js-motion .category.visible[aria-disabled="true"]:hover{transform:none;box-shadow:0 .3125rem 0 var(--card-shadow)}
+
+/* v47 — Benefits that open an email. */
+a.benefit-mail{color:inherit;text-decoration:none;border-radius:1.125rem}
+a.benefit-mail h3{transition:color .2s}
+a.benefit-mail:hover h3,a.benefit-mail:focus-visible h3{color:var(--teal);text-decoration:underline;text-underline-offset:.2em}
+a.benefit-mail:focus-visible{outline:.1875rem solid var(--teal);outline-offset:.5rem}
+
+/* v47 — Add to cart button and variant / basket dialogs. */
+button.product-button{border:0;cursor:pointer;font-family:inherit;font-weight:900;line-height:1.2;display:flex;align-items:center;justify-content:space-between}
+button.product-button .ui-icon{width:1.125rem;height:1.125rem}
+.variant-form{display:flex;flex-direction:column;gap:.5rem}
+.variant-form .dialog-heading{margin-bottom:.25rem}
+.variant-product{font-weight:900;font-size:1.0625rem;margin:.5rem 0 .75rem}
+.variant-form label{font-weight:800;font-size:.875rem;margin-top:.5rem}
+.variant-form select,.variant-form input{font:inherit;background:#fff;color:var(--dark);border:1px solid #849e95;border-radius:.6rem;padding:.62rem .75rem;width:100%}
+.variant-form input{width:6rem}
+.variant-price{min-height:1.4em;margin:.25rem 0 0;font-weight:800;color:var(--teal);font-size:.9375rem}
+.variant-error{min-height:1.2em;margin:0;color:#b3261e;font-size:.8125rem;font-weight:700}
+.variant-form [hidden]{display:none}
+#variant-submit{align-self:flex-start;margin-top:.5rem}
+#basket-items{padding:0;list-style:none;margin:1.25rem 0 1rem}
+.basket-item{align-items:baseline}
+.basket-item span:first-child{flex:1}
+.basket-price{white-space:nowrap;color:var(--muted)}
+.basket-total{font-weight:900;margin:0 0 1.25rem}
+@media(max-width:35rem){.hero .hero-copy .hero-sprinkles{transform:scale(.4);top:-.25rem;left:-.5rem}}
