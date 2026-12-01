@@ -302,9 +302,11 @@ a[aria-disabled="true"]{cursor:default}a[aria-disabled="true"]:hover{color:#118d
 /* v47 — Former links (no target yet) keep their previous look and behaviour on hover. */
 a[data-no-link]{cursor:pointer}
 
-/* v47 — Benefits that open an email. */
-a.benefit-mail,a.benefit-mail:hover{color:inherit;text-decoration:none;border-radius:1.125rem}
-a.benefit-mail:focus-visible{outline:.1875rem solid var(--teal);outline-offset:.5rem}
+/* v47 — Benefits. */
+/* Benefits read as links: heading underlines on hover, same as the Key stats cards. Only the email ones are clickable. */
+a.benefit,a.benefit:hover{color:inherit;text-decoration:none;border-radius:1.125rem}
+a.benefit:hover h3,a.benefit:focus-visible h3{color:#08776f;text-decoration:underline;text-underline-offset:.2em}
+a.benefit:focus-visible{outline:.1875rem solid var(--teal);outline-offset:.5rem}
 
 /* v47 — Add to cart button and variant / basket dialogs. */
 button.product-button{border:0;cursor:pointer;font-family:inherit;font-weight:900;line-height:1.2;display:flex;align-items:center;justify-content:space-between}
