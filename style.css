@@ -299,15 +299,11 @@ a[aria-disabled="true"]{cursor:default}a[aria-disabled="true"]:hover{color:#118d
 @media(max-width:50rem){.hero .hero-copy .hero-sprinkles{transform:scale(.5);right:calc(100% - .5rem);top:3.25rem}}
 @media(max-width:47.5rem){.hero .hero-copy .hero-sprinkles{right:auto;left:-.25rem;top:-.5rem;transform:scale(.5);transform-origin:left top}}
 
-/* v47 — Cards that do not link yet keep their look but no longer act pressable. */
-.quick[aria-disabled="true"],.category[aria-disabled="true"],.stat-card[aria-disabled="true"],.product-visual[aria-disabled="true"],.needs-links a[aria-disabled="true"],.button[aria-disabled="true"]{cursor:default}
-.quick[aria-disabled="true"]:hover,.category[aria-disabled="true"]:hover,
-.js-motion .quick.visible[aria-disabled="true"]:hover,.js-motion .category.visible[aria-disabled="true"]:hover{transform:none;box-shadow:0 .3125rem 0 var(--card-shadow)}
+/* v47 — Former links (no target yet) keep their previous look and behaviour on hover. */
+a[data-no-link]{cursor:pointer}
 
 /* v47 — Benefits that open an email. */
-a.benefit-mail{color:inherit;text-decoration:none;border-radius:1.125rem}
-a.benefit-mail h3{transition:color .2s}
-a.benefit-mail:hover h3,a.benefit-mail:focus-visible h3{color:var(--teal);text-decoration:underline;text-underline-offset:.2em}
+a.benefit-mail,a.benefit-mail:hover{color:inherit;text-decoration:none;border-radius:1.125rem}
 a.benefit-mail:focus-visible{outline:.1875rem solid var(--teal);outline-offset:.5rem}
 
 /* v47 — Add to cart button and variant / basket dialogs. */
