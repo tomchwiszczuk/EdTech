@@ -345,3 +345,47 @@ button.product-button .ui-icon{width:1.125rem;height:1.125rem}
  .quote-quantity{width:6.25rem}
  #quote-items .remove-quote{justify-self:end}
 }
+
+/* Four-corner hero accents, independent of the text column. */
+.hero>.hero-sprinkles{inset:0;width:100%;height:100%;transform:none;transform-origin:center;pointer-events:none}
+.hero>.hero-sprinkles>.d1{left:3%;right:auto;top:2.625rem;bottom:auto;width:4.8125rem}
+.hero>.hero-sprinkles>.d2{left:auto;right:3%;top:auto;bottom:2.75rem;width:3.5625rem}
+.hero>.hero-sprinkles>.d3{left:3%;right:auto;top:auto;bottom:2.5rem;width:2.6875rem}
+@media(max-width:50rem){
+ .hero>.hero-sprinkles>.d1{left:1.125rem;top:1.75rem;width:3.85rem}
+ .hero>.hero-sprinkles>.d2{right:1.125rem;bottom:2rem;width:2.85rem}
+ .hero>.hero-sprinkles>.d3{left:1.125rem;bottom:2rem;width:2.15rem}
+}
+@media(max-width:760px){
+ .hero>.hero-sprinkles{position:absolute;inset:0;order:initial;z-index:1}
+ .hero>.hero-sprinkles>.d1{left:.75rem;top:.875rem;width:2.4rem}
+ .hero>.hero-sprinkles>.d2{right:.75rem;bottom:1.75rem;width:1.8rem}
+ .hero>.hero-sprinkles>.d3{left:.75rem;bottom:1.75rem;width:1.4rem}
+}
+
+/* Small-screen hero: keep the original upper-right accent at the top. */
+@media(max-width:760px){
+ .hero>.hero-drop.one{top:1rem;bottom:auto;right:1.125rem}
+}
+/* Tablet photo must fill its entire frame, without a bare strip on the right. */
+@media(min-width:561px) and (max-width:760px){
+ .hero-photo{background-size:cover;background-position:center center}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .hero-photo{background-image:url(assets/hero-classroom-panorama-v2.jpg);background-size:cover;background-position:left center}
+}
+
+/* Portrait tablets use the complete photo above the copy, as on phones. */
+@media(min-width:561px) and (max-width:900px){
+ .hero{display:flex;flex-direction:column;padding-bottom:1.25rem}
+ .hero-photo{position:relative;inset:auto;flex:none;width:100%;height:clamp(20rem,48vw,27rem);order:0;background-image:url(assets/hero-coding-classroom.jpg);background-size:cover;background-position:center center;mask-image:none;-webkit-mask-image:none}
+ .hero-photo::before{display:none}
+ .hero-photo::after{background:linear-gradient(180deg,transparent 72%,rgba(243,249,246,.3) 85%,#f3f9f6 100%)}
+ .hero-inner{min-height:0;display:block;padding:.5rem 0 3rem;order:1}
+ .hero-copy{width:100%;margin:0;text-align:center}
+ .hero h1{max-width:32.5rem;margin:auto;font-size:2.875rem}
+ .hero h1 br{display:none}
+ .hero h1 span{display:block}
+ .hero>.hero-drop.one{top:1.375rem;bottom:auto;right:1.125rem}
+ .hero-actions{justify-content:center}
+}
