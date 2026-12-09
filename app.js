@@ -3,14 +3,22 @@ if(!reduced&&'IntersectionObserver' in window){document.documentElement.classLis
 const toggle=document.querySelector('.menu-toggle');toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',open);toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');document.querySelector('.nav-row').classList.toggle('open',open);document.querySelector('.header-top').classList.toggle('open',open)});
 const dialog=document.querySelector('#quote-dialog');let quote=[];try{quote=JSON.parse(localStorage.getItem('edtech-concept-quote')||'[]');if(!Array.isArray(quote))quote=[]}catch{}
 quote=quote.filter(x=>typeof x==='string');let toastTimer;
+// Keep the existing quote names/variants; persist quantities separately for compatibility.
+let quoteQuantities={};
+try{const saved=JSON.parse(localStorage.getItem('edtech-concept-quote-quantities')||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))quoteQuantities=saved}catch{}
+const quoteQty=name=>Number.isSafeInteger(Number(quoteQuantities[name]))&&Number(quoteQuantities[name])>=1&&Number(quoteQuantities[name])<=99?Number(quoteQuantities[name]):1;
+function saveQuoteQuantities(){try{localStorage.setItem('edtech-concept-quote-quantities',JSON.stringify(quoteQuantities))}catch{}}
+const quoteLines=()=>quote.map(name=>quoteQty(name)+' × '+name).join('\n');
+
 function toast(message){const box=document.querySelector('.toast');box.textContent=message;box.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('show'),2800)}
-function renderQuote(){document.querySelector('#quote-count').textContent=quote.length || '€0';const list=document.querySelector('#quote-items');list.replaceChildren();if(!quote.length){const li=document.createElement('li');li.textContent='Your list is empty. Add a product to get started.';list.append(li)}quote.forEach(name=>{const li=document.createElement('li');li.className='quote-item';const text=document.createElement('span');text.textContent=name;const button=document.createElement('button');button.className='remove-quote';button.textContent='Remove';button.setAttribute('aria-label','Remove '+name);button.onclick=()=>{quote=quote.filter(x=>x!==name);renderQuote()};li.append(text,button);list.append(li)});const link=document.querySelector('#request-quote');link.hidden=!quote.length;link.style.display=quote.length?'':'none';if(link.dataset.mailto!==undefined||link.href.startsWith('mailto:')){link.dataset.mailto='';link.href='mailto:info@edtech.ie?subject='+encodeURIComponent('Quote request')+'&body='+encodeURIComponent('Please send me a quote for:\n'+quote.join('\n'))}else link.href='https://www.edtech.ie/contact-us/';document.querySelector('#copy-quote').style.display=quote.length?'':'none';document.querySelectorAll('[data-product]').forEach(b=>{b.innerHTML=quote.includes(b.dataset.product)?'<svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg> Added to quote':(b.dataset.quoteLabel || '<svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7v14"/></svg> Add to quote');b.setAttribute('aria-pressed',quote.includes(b.dataset.product))});try{localStorage.setItem('edtech-concept-quote',JSON.stringify(quote))}catch{}}
+function updateQuoteEmail(){const link=document.querySelector('#request-quote');if(link.dataset.mailto!==undefined||link.href.startsWith('mailto:')){link.dataset.mailto='';link.href='mailto:info@edtech.ie?subject='+encodeURIComponent('Quote request')+'&body='+encodeURIComponent('Please send me a quote for:\n'+quoteLines())}}
+function renderQuote(){document.querySelector('#quote-count').textContent=quote.length || '€0';const list=document.querySelector('#quote-items');list.replaceChildren();if(!quote.length){const li=document.createElement('li');li.textContent='Your list is empty. Add a product to get started.';list.append(li)}quote.forEach(name=>{const li=document.createElement('li');li.className='quote-item';const text=document.createElement('span');text.textContent=name;const label=document.createElement('label');label.className='quote-quantity';label.textContent='Quantity';const input=document.createElement('input');input.type='number';input.min='1';input.max='99';input.step='1';input.required=true;input.value=quoteQty(name);input.setAttribute('aria-label','Quantity for '+name);input.onchange=()=>{if(!input.checkValidity()||!input.value){input.value=quoteQty(name);return}quoteQuantities[name]=Number(input.value);saveQuoteQuantities();updateQuoteEmail()};label.append(input);const button=document.createElement('button');button.className='remove-quote';button.textContent='Remove';button.setAttribute('aria-label','Remove '+name);button.onclick=()=>{quote=quote.filter(x=>x!==name);delete quoteQuantities[name];saveQuoteQuantities();renderQuote()};li.append(text,label,button);list.append(li)});const link=document.querySelector('#request-quote');link.hidden=!quote.length;link.style.display=quote.length?'':'none';if(link.dataset.mailto!==undefined||link.href.startsWith('mailto:')){link.dataset.mailto='';link.href='mailto:info@edtech.ie?subject='+encodeURIComponent('Quote request')+'&body='+encodeURIComponent('Please send me a quote for:\n'+quoteLines())}else link.href='https://www.edtech.ie/contact-us/';document.querySelector('#copy-quote').style.display=quote.length?'':'none';document.querySelectorAll('[data-product]').forEach(b=>{b.innerHTML=quote.includes(b.dataset.product)?'<svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg> Added to quote':(b.dataset.quoteLabel || '<svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7v14"/></svg> Add to quote');b.setAttribute('aria-pressed',quote.includes(b.dataset.product))});try{localStorage.setItem('edtech-concept-quote',JSON.stringify(quote))}catch{}}
 document.querySelectorAll('[data-product]').forEach(b=>b.onclick=()=>{if(!quote.includes(b.dataset.product)){quote.push(b.dataset.product);toast(b.dataset.product+' added to your quote list');renderQuote()}else dialog.showModal()});
 const quoteTrigger=document.querySelector('[data-open-quote]');
 quoteTrigger.addEventListener('click',e=>{e.preventDefault();dialog.showModal()});
 quoteTrigger.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();quoteTrigger.click()}});document.querySelector('.close-dialog').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});renderQuote();
 
-document.querySelector('#copy-quote').onclick=async()=>{try{await navigator.clipboard.writeText('Please send me a quote for:\n'+quote.join('\n'));toast('Product list copied. Paste it into your enquiry.')}catch{toast('Please select and copy the product names above.')}};
+document.querySelector('#copy-quote').onclick=async()=>{try{await navigator.clipboard.writeText('Please send me a quote for:\n'+quoteLines());toast('Product list copied. Paste it into your enquiry.')}catch{toast('Please select and copy the product names above.')}};
 
 // Animate the separator geometry without moving the section or its contents.
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
@@ -111,10 +119,10 @@ if(variantDialog&&basketDialog){
   if(existing)existing.qty=Math.min(99,existing.qty+count);else basket.push({product,option:option||'',qty:count,price:price??null});
   saveBasket();renderBasket();toast(lineName({product,option})+' added to your basket');
  }
- function addToQuote(product,option){
+ function addToQuote(product,option,count=1){
   const name=lineName({product,option});
-  if(quote.includes(name)){toast(name+' is already in your quote list');return}
-  quote.push(name);renderQuote();toast(name+' added to your quote list');
+  if(quote.includes(name)){quoteQuantities[name]=Math.min(99,quoteQty(name)+count)}else{quote.push(name);quoteQuantities[name]=count}
+  saveQuoteQuantities();renderQuote();toast(name+' added to your quote list');
  }
  function openPicker(product,mode){
   const data=PRODUCTS[product]||{options:[]};
@@ -124,7 +132,7 @@ if(variantDialog&&basketDialog){
   variantDialog.querySelector('#variant-label').textContent=data.label||'Option';
   select.replaceChildren(new Option('Choose an option',''),...data.options.map(o=>new Option(o.name,o.name)));
   qty.value=1;error.textContent='';priceBox.textContent='';
-  const showQty=mode==='cart';qty.hidden=!showQty;variantDialog.querySelector('.variant-qty-label').hidden=!showQty;
+  qty.hidden=false;variantDialog.querySelector('.variant-qty-label').hidden=false;
   submit.textContent=mode==='cart'?'Add to cart':'Add to quote';
   variantDialog.showModal();select.focus();
  }
@@ -132,7 +140,7 @@ if(variantDialog&&basketDialog){
  variantDialog.querySelector('form').addEventListener('submit',e=>{
   if(!select.value){e.preventDefault();error.textContent='Please choose an option.';select.focus();return}
   const count=Math.max(1,Math.min(99,parseInt(qty.value,10)||1));
-  pending.mode==='cart'?addToCart(pending.product,select.value,count):addToQuote(pending.product,select.value);
+  pending.mode==='cart'?addToCart(pending.product,select.value,count):addToQuote(pending.product,select.value,count);
  });
  document.querySelectorAll('[data-cart-product]').forEach(b=>b.addEventListener('click',()=>openPicker(b.dataset.cartProduct,'cart')));
  document.querySelectorAll('[data-quote-product]').forEach(b=>b.addEventListener('click',()=>openPicker(b.dataset.quoteProduct,'quote')));

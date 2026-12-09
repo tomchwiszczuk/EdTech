@@ -329,3 +329,19 @@ button.product-button .ui-icon{width:1.125rem;height:1.125rem}
 @media(max-width:35rem){.hero .hero-copy .hero-sprinkles{transform:scale(.4);top:-.25rem;left:-.5rem}}
 /* Variant picker select: own chevron, inset from the right edge by the same .75rem as the text on the left. */
 .variant-form select{appearance:none;-webkit-appearance:none;padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23163e3b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .75rem center;background-size:1.125rem;cursor:pointer}
+
+/* Homepage section swap and quantities in the existing quote popup. */
+.testimonials{background:#fff}
+.benefits-band{background:#fff9e8;position:relative;padding:1.75rem 0}
+.benefits-band>.wave{fill:#fff}
+#quote-items .quote-item{display:grid;grid-template-columns:minmax(0,1fr) 6.25rem auto;align-items:center;gap:1rem;font-size:1rem}
+#quote-items .quote-item>span{overflow-wrap:anywhere}
+.quote-quantity{display:flex;flex-direction:column;gap:.375rem;font-size:.875rem;font-weight:800}
+.quote-quantity input{width:100%;min-height:2.75rem;border:1px solid #9dbbb4;border-radius:.625rem;padding:.5rem .75rem;background:#fff;color:var(--dark);font:inherit;font-size:1rem}
+#quote-items .remove-quote{min-height:2.75rem;font-size:.875rem}
+@media(max-width:35rem){
+ #quote-items .quote-item{grid-template-columns:minmax(0,1fr) auto;gap:.75rem}
+ #quote-items .quote-item>span{grid-column:1/-1}
+ .quote-quantity{width:6.25rem}
+ #quote-items .remove-quote{justify-self:end}
+}
